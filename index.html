@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title> Monthversary ke 20 </title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&family=Lora:wght@400;500&family=Great+Vibes&family=Poppins:wght@300;400&family=Playfair+Display:ital,wght@0,700;1,400&family=Quicksand:wght@500;700&family=Dancing+Script:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffe3ee;--bg2:#ffc2da;--ink:#6b2a4a;--soft:#a1587c;--paper:#fff8fb;--accent:#ff7eb3;--accent2:#ff4f93;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a1530;--bg2:#5a1f48;--ink:#5a2342;--soft:#8c4a6c}}
+:root[data-theme="dark"]{--bg1:#3a1530;--bg2:#5a1f48;--ink:#5a2342;--soft:#8c4a6c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden;font-family:var(--f-body);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg1);z-index:50}
+
+/* ===== FONT PACKAGES ===== */
+body[data-pk="1"]{--f-head:'Montserrat',sans-serif;--f-title:'Brittany Signature','Great Vibes',cursive;--f-sub:'Cormorant Garamond',serif;--f-body:'Lora',serif;--f-foot:'Montserrat',sans-serif}
+body[data-pk="2"]{--f-head:'Poppins',sans-serif;--f-title:'Playfair Display',serif;--f-sub:'Playfair Display',serif;--f-body:'Poppins',sans-serif;--f-foot:'Playfair Display',serif}
+body[data-pk="3"]{--f-head:'Quicksand',sans-serif;--f-title:'Dancing Script',cursive;--f-sub:'Quicksand',sans-serif;--f-body:'Quicksand',sans-serif;--f-foot:'Caveat',cursive}
+.h-top,.h-date,.h-num,.h-badge,.f1,.f2,.f3{display:none}
+body[data-pk="1"] .h-top,body[data-pk="1"] .h-date,body[data-pk="1"] .f1{display:block}
+body[data-pk="2"] .h-num,body[data-pk="2"] .f2{display:block}
+body[data-pk="3"] .h-badge,body[data-pk="3"] .f3{display:inline-block}
+.head{font-family:var(--f-head);text-align:center}
+body[data-pk="1"] .head{text-transform:uppercase;letter-spacing:.32em;font-size:.68rem;font-weight:600;line-height:2;color:var(--soft)}
+.h-num{font-size:4.2rem;font-weight:300;line-height:1;color:var(--accent2)}
+.h-badge{background:var(--accent);color:#fff;font-weight:700;font-size:.75rem;letter-spacing:.12em;padding:.35rem .9rem;border-radius:999px;box-shadow:0 3px 0 var(--accent2)}
+.title{font-family:var(--f-title);color:var(--accent2);text-align:center;line-height:1.05}
+body[data-pk="1"] .title{font-size:3.4rem;margin:.6rem -.4rem}
+body[data-pk="2"] .title{font-size:2.3rem;margin:.6rem 0}
+body[data-pk="2"] .title .t18{display:none}
+body[data-pk="3"] .title{font-size:2.8rem;margin:.6rem 0}
+.sub{font-family:var(--f-sub);text-align:center;color:var(--soft);font-size:1.15rem}
+body[data-pk="1"] .sub{font-style:italic;font-size:1.3rem}
+body[data-pk="2"] .sub{font-style:italic}
+.body{font-family:var(--f-body);font-size:.92rem;line-height:1.7;text-align:center;color:var(--ink)}
+body[data-pk="3"] .body{font-weight:500}
+.foot{font-family:var(--f-foot);text-align:center;color:var(--soft)}
+body[data-pk="1"] .foot{text-transform:uppercase;letter-spacing:.25em;font-size:.62rem;font-weight:600}
+body[data-pk="2"] .foot{font-style:italic;font-size:.95rem}
+body[data-pk="3"] .foot{font-size:1.5rem}
+
+/* ===== GARDEN ===== */
+#garden{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flower{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.petal{position:absolute;left:50%;bottom:50%;width:32%;height:48%;margin-left:-16%;transform-origin:50% 100%;
+  transform:rotate(calc(var(--i)*45deg)) scale(.12);background:radial-gradient(circle at 50% 80%,#ff9cc4,#ff6fa6 70%);border-radius:50% 50% 45% 45%/75% 75% 30% 30%;
+  transition:transform 1.6s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*.07s + var(--d))}
+.flower .core{position:absolute;left:50%;top:50%;width:24%;height:24%;margin:-12%;border-radius:50%;background:radial-gradient(#ffe27a,#ffb84d);transform:scale(.3);transition:transform 1.2s ease .8s}
+.flower.alt .petal{background:radial-gradient(circle at 50% 80%,#ffd0e4,#ffa6c9 70%)}
+.bloom .petal{transform:rotate(calc(var(--i)*45deg)) scale(1)}
+.bloom .core{transform:scale(1)}
+.flower{animation:sway 5s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes sway{to{rotate:8deg}}
+.fall{position:absolute;top:-30px;width:14px;height:18px;background:#ffb3d1;border-radius:60% 40% 60% 40%;opacity:0;animation:fall linear infinite}
+.bloom-on .fall{opacity:.8}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;display:grid;place-items:center;z-index:10;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.card{background:rgba(255,248,251,.9);padding:1.6rem 1.8rem;border-radius:28px;text-align:center;box-shadow:0 12px 40px rgba(255,79,147,.3);max-width:80vw;color:#6b2a4a}
+.card .t{font-family:'Great Vibes','Dancing Script',cursive;font-size:2.2rem;color:#ff4f93}
+.card p{font-family:'Quicksand',sans-serif;font-weight:500;font-size:.85rem;margin:.3rem 0 1rem}
+button{font:inherit;cursor:pointer;border:0}
+.open{background:linear-gradient(135deg,#ff7eb3,#ff4f93);color:#fff;font-family:'Quicksand',sans-serif;font-weight:700;padding:.7rem 1.6rem;border-radius:999px;box-shadow:0 5px 0 #d93a7a;font-size:.95rem}
+.open:active{transform:translateY(3px);box-shadow:0 2px 0 #d93a7a}
+
+/* ===== BOOK ===== */
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;opacity:0;visibility:hidden;transition:opacity 1.2s .3s;z-index:5}
+#stage.show{opacity:1;visibility:visible}
+.book{position:relative;width:min(88vw,380px);height:min(72vh,590px);perspective:1600px;filter:drop-shadow(0 18px 24px rgba(120,20,70,.35))}
+.pg{position:absolute;inset:0;background:var(--paper);border-radius:6px 20px 20px 6px;transform-origin:left center;transition:transform 1s cubic-bezier(.5,.1,.2,1),opacity .4s .6s;backface-visibility:hidden;
+  padding:1.5rem 1.3rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;overflow:hidden;border-left:7px solid #ff9cc4;
+  background-image:radial-gradient(circle at 100% 0,#ffe3ee 0,transparent 35%),radial-gradient(circle at 0 100%,#ffe3ee 0,transparent 30%)}
+.pg.flip{transform:rotateY(-110deg);opacity:0;pointer-events:none}
+.pg.last{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding-bottom:2.6rem;gap:.6rem;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ff9cc4 transparent}
+.pg.last>:first-child{margin-top:auto}
+.pg.last>.foot{margin-bottom:auto}
+.pg.last .body{font-size:.82rem;line-height:1.65}
+.pg.last .num{display:none}
+.pg.last::-webkit-scrollbar{width:5px}
+.pg.last::-webkit-scrollbar-thumb{background:#ff9cc4;border-radius:9px}
+.hint{font-family:'Quicksand',sans-serif;font-size:.66rem;color:#c98aa9;letter-spacing:.12em}
+.num{position:absolute;bottom:.7rem;font-family:'Quicksand',sans-serif;font-size:.7rem;color:#c98aa9;letter-spacing:.2em}
+.frame{background:#fff;padding:.5rem .5rem 1.6rem;box-shadow:0 6px 16px rgba(255,79,147,.25);transform:rotate(-2deg);width:78%;position:relative}
+.pg:nth-child(odd) .frame{transform:rotate(2deg)}
+.frame img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#ffe3ee}
+.frame .cap{position:absolute;bottom:.35rem;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-size:1.1rem;color:#a1587c}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,160,200,.6);transform:rotate(-4deg)}
+.deco{font-size:1.3rem}
+.nav{display:flex;align-items:center;gap:1rem}
+.nav button{width:46px;height:46px;border-radius:50%;background:#fff8fb;color:#ff4f93;font-size:1.3rem;box-shadow:0 4px 0 #ff9cc4}
+.nav button:disabled{opacity:.35}
+.nav span{font-family:'Quicksand',sans-serif;font-weight:700;color:#fff;font-size:.85rem;min-width:56px;text-align:center;text-shadow:0 1px 3px rgba(150,30,90,.5)}
+
+/* ===== CONTROLS ===== */
+#ctrl{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:flex;justify-content:flex-end;padding:0 12px;z-index:20;opacity:0;visibility:hidden;transition:opacity 1s 1s}
+#ctrl.show{opacity:1;visibility:visible}
+.pk{display:flex;gap:6px}
+.pk button,#mus{background:rgba(255,248,251,.92);color:#ff4f93;font-family:'Quicksand',sans-serif;font-weight:700;font-size:.72rem;padding:.4rem .7rem;border-radius:999px}
+.pk button.on{background:#ff4f93;color:#fff}
+#mus{font-size:1rem;padding:.3rem .65rem}
+@media (prefers-reduced-motion:reduce){.fall,.flower{animation:none}}
+</style>
+</head>
+<body data-pk="1">
+<div id="garden"></div>
+
+<div id="intro"><div class="card">
+  <div class="t">Untuk najaku sayangg</div>
+  <p>xixixixixi </p>
+  <button class="open" id="openBtn">Buka sayangg 💌</button>
+</div></div>
+
+<div id="ctrl">
+  <button id="mus" aria-label="Musik">🎵</button>
+</div>
+
+<div id="stage">
+  <div class="book" id="book"></div>
+  <div class="nav"><button id="prev" aria-label="Sebelumnya">‹</button><span id="pn">1 / 6</span><button id="next" aria-label="Berikutnya">›</button></div>
+</div>
+
+<audio id="bgm" loop preload="auto"></audio>
+
+<script>
+/* =====================================================
+   ✏️ UBAH DI SINI SAJA
+   ===================================================== */
+const CONFIG = {
+  musicSrc: "Legendary [EPIC The Musical] Full Animatic.mp3",                 // ← ganti link/nama file lagu
+  date: "15 . 12 . 2026",               // ← tanggal monthversary
+  username: "ur bf Ran",                // ← username kamu
+  subtitle: "For Ma cuttie pinky Person (NAJA)",
+  photos: [                             // ← ganti src tiap foto (4 foto)
+    { src: "WhatsApp Image 2026-12-14 at 13.37.43.jpeg", cap: "edann ini kitaa di tefaa" },
+    { src: "WhatsApp Image 2026-12-14 at 13.37.45.jpeg", cap: "makan di d'cost 😝" },
+    { src: "WhatsApp Image 2026-12-14 at 13.42.10.jpeg", cap: "kita jalan-jalan? wkwkwk" },
+    { src: "WhatsApp Image 2026-12-14 at 13.37.48 (1).jpeg", cap: "cantikku sayangg :<" }
+  ],
+  messages: [                           // ← isi kalimat tiap halaman
+    "sayang tau ngga kalo aku senang bangett bisa 20 bulan bersamaaa sayanggkuu cantik,ini salah satu foto kita yang aku pilih. lucuww? jelass, aku jadi suka bangett pake kacamata karea najaku bilang kalo aku cocok pake ituu .",
+    "terimakasih sayangg masih mau bertahan sekuat apapun badai di sisi kita , banyaknya jalan berlubang bikin kita jatuh tapi tetap bisa kita perbaiki ber 2, i've always loved you, na, with all of my heart. to the point where sometimes, i wonder what's even left for me to keep for myself.",
+    "terimakasih atas kepercayaan naja ke aku, terimakasih atas kesabaran naja sama aku, terimakasih atas pengertian naja sama aku, terimakasih atas perhatian naja sama aku, terimakasih atas kasih sayang naja sama aku, terimakasih atas cinta naja sama aku.",
+    " aku di sini mash sedih dan nangiss kalo liat foto ini sayangg , naja ku sayangg :< , aku bisa untuk selalu ada buat kamu, untuk selalu berusaha bikin kamu bahagia, dan untuk selalu sayangg sama kamu.",
+  ],
+  closing: "Terima kasih sudah jadi najaku, tidak semua hal yang indah harus memiliki alasan untuk tetap dicintai. Sebagaimana senja yang tak pernah meminta untuk dikagumi, sebagaimana rembulan yang tak pernah bersusah payah agar dipandang, begitulah kiranya dirimu di mataku. Hadirmu tidak perlu melakukan sesuatu yang luar biasa untuk membuatku jatuh hati. Sebab, bahkan dalam kesederhanaanmu, ada begitu banyak hal yang membuatku ingin menetapp Aku menyayangimu bukan hanya pada hari-hari ketika dunia berpihak kepadamu, melainkan juga ketika langkahmu terasa berat, ketika senyummu tak selebar biasanya, dan ketika dirimu sendiri barangkali lupa betapa berharganya dirimu. Jika kelak kehidupan mempertemukanmu dengan banyak kesulitan, semoga kau tidak pernah meragukan satu hal: ada seseorang yang selalu menemukan alasan untuk menyayangimu, bahkan pada saat kau merasa tak memiliki apa-apa untuk dibanggakan. Ada begitu banyak hal yang ingin kusampaikan kepadamu, tetapi rasanya bahasa selalu kehabisan perbendaharaan kata setiap kali aku mencoba menggambarkan betapa bangganya diriku terhadapmu. Aku menyaksikan bagaimana dirimu bertumbuh, bagaimana kau berusaha melewati hari-hari yang tidak selalu ramah, dan bagaimana kau tetap memilih untuk melangkah meskipun terkadang keadaan tidak memberikan alasan untuk tersenyum. Ketahuilah, aku tidak hanya bangga terhadap pencapaian yang berhasil kau genggam, tetapi juga terhadap segala perjuangan yang barangkali tidak pernah disaksikan oleh siapa pun. Terhadap air mata yang kau sembunyikan, terhadap keberanian yang kau kumpulkan diam-diam, dan terhadap dirimu yang tetap bertahan meski dunia sesekali terasa begitu kejam. Bagiku, keberhasilanmu bukanlah satu-satunya alasan untuk berbangga. Keberadaanmu sendiri sudah menjadi sesuatu yang layak dirayakan. Dan apabila suatu hari kau berhasil mencapai segala hal yang selama ini kau impikan, percayalah, aku akan menjadi salah satu orang yang paling bersyukur karena pernah menyaksikan perjalananmu."
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const ph = n => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#ffd9e8"/><text x="150" y="140" font-size="64" text-anchor="middle">🌸</text><text x="150" y="195" font-size="22" text-anchor="middle" fill="#a1587c" font-family="sans-serif">Foto ${n}</text></svg>`);
+
+/* Garden */
+const spots = [[8,12,120],[88,10,110],[50,6,90],[6,50,100],[94,48,105],[10,88,130],[50,93,110],[90,88,125],[28,24,70],[74,26,75],[24,72,70],[78,74,72]];
+$('#garden').innerHTML = spots.map((s,k)=>`<div class="flower ${k%2?'alt':''}" style="--x:${s[0]}%;--y:${s[1]}%;--s:${s[2]}px;--d:${(k*.12).toFixed(2)}s">${
+  [0,1,2,3,4,5,6,7].map(i=>`<i class="petal" style="--i:${i}"></i>`).join('')}<i class="core"></i></div>`).join('')
+  + Array.from({length:14},(_,i)=>`<i class="fall" style="left:${i*7+2}%;animation-duration:${8+i%5*2}s;animation-delay:${-i*1.3}s"></i>`).join('');
+
+/* Book pages */
+const P = CONFIG.photos, M = CONFIG.messages;
+const pages = [];
+pages.push(`<div class="head"><div class="h-top">Celebrating Our</div><div class="h-date">${CONFIG.date}</div><div class="h-num">20</div><span class="h-badge">SPECIAL DAY!</span></div>
+  <div class="deco">🌸</div><h1 class="title">Happy <span class="t20">20th </span>Monthversary</h1><div class="sub">${CONFIG.subtitle}</div><div class="deco">🌷  🌷</div>`);
+P.forEach((p,i)=>pages.push(`<div class="frame"><div class="tape"></div><img data-n="${i+1}" src="${p.src}" alt="Foto ${i+1}"><div class="cap">${p.cap}</div></div>
+  <p class="body">${M[i]||''}</p>`));
+pages.push(`<div class="deco">💗</div><div class="hint">⌄ geser ke bawah ⌄</div><p class="body">${CONFIG.closing}</p><div class="sub">${CONFIG.subtitle}</div>
+  <div class="foot"><span class="f1">Forever &amp; Always — ${CONFIG.username}</span><span class="f2">Here’s to many more months together.</span><span class="f3">${CONFIG.username} ♡</span></div>`);
+const N = pages.length;
+$('#book').innerHTML = pages.map((h,i)=>`<section class="pg${i===N-1?' last':''}" style="z-index:${N-i}">${h}<div class="num">${i+1}</div></section>`).join('');
+document.querySelectorAll('.frame img').forEach(im=>{im.onerror=()=>{im.onerror=null;im.src=ph(im.dataset.n)}});
+
+/* Navigation */
+let cur = 0;
+const pgs = [...document.querySelectorAll('.pg')];
+function go(n){
+  cur = Math.max(0, Math.min(N-1, n));
+  pgs.forEach((p,i)=>p.classList.toggle('flip', i<cur));
+  $('#pn').textContent = (cur+1)+' / '+N;
+  $('#prev').disabled = cur===0; $('#next').disabled = cur===N-1;
+}
+$('#prev').onclick = ()=>go(cur-1); $('#next').onclick = ()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(0);
+
+/* Music */
+const bgm = $('#bgm'); bgm.src = CONFIG.musicSrc;
+function setMus(){ $('#mus').textContent = bgm.paused ? '🔇' : '🎵'; }
+$('#mus').onclick = ()=>{ bgm.paused ? bgm.play().catch(()=>{}) : bgm.pause(); setTimeout(setMus,100); };
+
+/* Open: bloom! */
+$('#openBtn').onclick = ()=>{
+  document.body.classList.add('bloom-on');
+  document.querySelectorAll('.flower').forEach(f=>f.classList.add('bloom'));
+  bgm.play().catch(()=>{}); setTimeout(setMus,200);
+  $('#intro').classList.add('gone');
+  setTimeout(()=>{ $('#stage').classList.add('show'); $('#ctrl').classList.add('show'); }, 1800);
+};
+</script>
+</body>
+</html>
